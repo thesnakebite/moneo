@@ -8,6 +8,7 @@ use App\Models\Expense;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Routing\Attributes\Controllers\Authorize;
 use Illuminate\Routing\Attributes\Controllers\Middleware;
+use Inertia\Inertia;
 
 #[Middleware('auth')]
 #[Middleware('verified')]
@@ -20,9 +21,9 @@ class ExpenseController extends Controller
     {
         $budget->expenses()->create($request->validated());
 
-        return redirect()
-            ->route('budgets.show', $budget)
-            ->with('success', 'Gasto añadido correctamente');
+        Inertia::flash('success', 'Gasto añadido correctamente');
+
+        return redirect()->route('budgets.show', $budget);
     }
 
     /**
@@ -33,9 +34,9 @@ class ExpenseController extends Controller
     {
         $expense->update($request->validated());
 
-        return redirect()
-            ->route('budgets.show', $budget)
-            ->with('success', 'Gasto actualizado correctamente');
+        Inertia::flash('success', 'Gasto actualizado correctamente');
+
+        return redirect()->route('budgets.show', $budget);
     }
 
     /**
@@ -46,10 +47,12 @@ class ExpenseController extends Controller
     {
         $expense->delete();
 
-        return redirect()
-            ->route('budgets.show', $budget)
-            ->with('success', 'Gasto eliminado correctamente')
-            ->with('undo', route('budgets.expenses.restore', [$budget, $expense]));
+        Inertia::flash([
+            'success' => 'Gasto eliminado correctamente',
+            'undo' =>  route('budgets.expenses.restore', [$budget, $expense]),
+        ]);
+
+        return redirect()->route('budgets.show', $budget);
     }
 
     #[Authorize('restore', 'expense')]
@@ -60,6 +63,6 @@ class ExpenseController extends Controller
 
         $expense->restore();
 
-        return back()->with('success', 'Gasto restaurado.');
+        return Inertia::flash('success', 'Gasto restaurado.')->back();
     }
 }

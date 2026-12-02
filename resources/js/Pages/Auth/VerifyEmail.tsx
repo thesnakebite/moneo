@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { route } from 'ziggy-js'
 
 export default function VerifyEmail() {
-    const { flash } = usePage().props
+    const { flash } = usePage()
     const [sending, setSending] = useState(false)
 
     const resend = () => {

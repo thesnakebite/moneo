@@ -1,20 +1,17 @@
-import { Head, Link, useForm, usePage } from '@inertiajs/react'
-import { ReactElement, useEffect } from 'react'
-import { toast, Toaster } from 'sonner'
+import { Head, Link, useForm } from '@inertiajs/react'
+import { ReactElement } from 'react'
+import { Toaster } from 'sonner'
 import AuthLayout from '@/Layouts/AuthLayout'
 import InputError from '@/Components/InputError'
 import { route } from 'ziggy-js'
+import { useFlashToasts } from '@/hooks/useFlashToasts'
 
 export default function ForgotPassword() {
-    const { flash } = usePage().props
+    useFlashToasts()
 
     const { data, setData, post, errors, processing } = useForm({
         email: '',
     })
-
-    useEffect(() => {
-        if (flash.success) toast.success(flash.success)
-    }, [flash.success])
 
     const submit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault()

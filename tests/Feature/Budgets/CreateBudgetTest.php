@@ -18,7 +18,7 @@ it('redirects to the created budget show page with success message', function ()
     ]);
 
     $response->assertRedirect(route('dashboard'));
-    $response->assertSessionHas('success', 'Presupuesto creado correctamente.');
+    $response->assertInertiaFlash('success', 'Presupuesto creado correctamente.');
 });
 
 it('validates required fields when creating a budget', function () {

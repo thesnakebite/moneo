@@ -24,8 +24,8 @@ class UpdatePasswordController extends Controller
             'password' => Hash::make($request->validated('password')),
         ]);
 
-        return redirect()
-            ->route('settings.profile')
-            ->with('success', 'Contraseña actualizada correctamente.');
+        Inertia::flash('success', 'Contraseña actualizada correctamente.');
+
+        return redirect()->route('settings.profile');
     }
 }

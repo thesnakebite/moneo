@@ -37,6 +37,6 @@ class ContactController extends Controller
             new ContactMessage($data['name'], $data['email'], $data['message'])
         );
 
-        return back()->with('success', 'Mensaje enviado. Te responderé lo antes posible.');
+        return Inertia::flash('success', 'Mensaje enviado. Te responderé lo antes posible.')->back();
     }
 }

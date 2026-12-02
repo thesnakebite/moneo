@@ -19,7 +19,7 @@ it('allows the owner to restore a trashed budget', function () {
     $response->assertRedirect(route('dashboard', ['tab' => 'trash']));
     $this->assertNotSoftDeleted($budget);
 
-    $response->assertSessionHas('success', 'Presupuesto restaurado.');
+    $response->assertInertiaFlash('success', 'Presupuesto restaurado.');
 });
 
 it('does not allow other users to restore a budget', function () {

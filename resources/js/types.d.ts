@@ -3,12 +3,6 @@ import '@inertiajs/core'
 declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
-            flash: {
-                success?: string
-                error?: string
-                subscribed?: boolean
-                undo?: string | null
-            },
             user: {
                 user: {
                     name: string
@@ -19,6 +13,12 @@ declare module '@inertiajs/core' {
                 plan: string | null
             } | null,
             contactEmail: string,
+        }
+        flashDataType: {
+            success?: string
+            error?: string
+            subscribed?: boolean
+            undo?: string
         }
     }
 }

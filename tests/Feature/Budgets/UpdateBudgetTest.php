@@ -24,7 +24,7 @@ it('allows the owner to update a budget', function () {
     ]);
 
     $response->assertRedirect(route('dashboard'));
-    $response->assertSessionHas('success', 'Presupuesto actualizado correctamente.');
+    $response->assertInertiaFlash('success', 'Presupuesto actualizado correctamente.');
 
     $this->assertDatabaseHas('budgets', [
         'id' => $budget->id,

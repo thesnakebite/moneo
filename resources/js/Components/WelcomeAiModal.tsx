@@ -5,7 +5,7 @@ import { SparklesIcon, type SparklesIconHandle } from '@animateicons/react/lucid
 
 
 export default function WelcomeProModal() {
-    const { flash } = usePage().props
+    const { flash } = usePage()
     const [showWelcome, setShowWelcome] = useState(false)
     const [animationKey, setAnimationKey] = useState(0)
     const sparklesRef = useRef<SparklesIconHandle>(null)

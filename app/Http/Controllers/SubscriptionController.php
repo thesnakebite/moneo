@@ -74,11 +74,11 @@ class SubscriptionController extends Controller
         $currentPlan = $user->currentPlan();
 
         if ($currentPlan === 'yearly' && $plan === 'monthly') {
-            return back()->with('error', 'No puedes cambiar de plan anual a mensual. Si quieres hacerlo, cancela tu suscripción actual y podrás elegir el plan mensual cuando finalice tu periodo de acceso.');
+            return Inertia::flash('error', 'No puedes cambiar de plan anual a mensual. Si quieres hacerlo, cancela tu suscripción actual y podrás elegir el plan mensual cuando finalice tu periodo de acceso.')->back();
         }
 
         if ($currentPlan === $plan) {
-            return back()->with('error', 'Ya tienes activo este plan.');
+            return Inertia::flash('error', 'Ya tienes activo este plan.')->back();
         }
 
         $subscription->swap($prices[$plan]);
@@ -88,25 +88,27 @@ class SubscriptionController extends Controller
         $planLabel = $plan === 'yearly' ? 'anual' : 'mensual';
         $extra = $plan === 'yearly' ? ' Disfruta de tu ahorro.' : '.';
 
-        return redirect()
-            ->route('subscription.manage')
-            ->with('success', "Tu plan se ha actualizado correctamente a {$planLabel}.{$extra}");
+        Inertia::flash('success', "Tu plan se ha actualizado correctamente a {$planLabel}.{$extra}");
+
+        return redirect()->route('subscription.manage');
     }
 
     public function cancel(Request $request): RedirectResponse
     {
         $request->user()->subscription('default')->cancel();
 
-        return redirect()->route('subscription.manage')
-            ->with('success', 'Tu suscripción se cancelará al finalizar el periodo actual.');
+        Inertia::flash('success', 'Tu suscripción se cancelará al finalizar el periodo actual.');
+
+        return redirect()->route('subscription.manage');
     }
 
     public function resume(Request $request): RedirectResponse
     {
         $request->user()->subscription('default')->resume();
 
-        return redirect()->route('subscription.manage')
-            ->with('success', 'Tu suscripción ha sido reactivada correctamente.');
+        Inertia::flash('success', 'Tu suscripción ha sido reactivada correctamente.');
+
+        return redirect()->route('subscription.manage');
     }
 
     public function invoices(): Response

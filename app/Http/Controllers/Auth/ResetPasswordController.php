@@ -38,8 +38,8 @@ class ResetPasswordController extends Controller
              ]);
         }
 
-        return redirect()
-            ->route('login')
-            ->with('success', 'Tu contraseña se ha restablecido correctamente.');
+        Inertia::flash('success', 'Tu contraseña se ha restablecido correctamente.');
+
+        return redirect()->route('login');
     }
 }

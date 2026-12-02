@@ -42,9 +42,9 @@ class BillingController extends Controller
 
     public function success(): RedirectResponse
     {
-        return redirect()
-            ->route('dashboard')
-            ->with('subscribed', true);
+        Inertia::flash('subscribed', true);
+
+        return redirect()->route('dashboard');
     }
 
     public function cancel(): RedirectResponse

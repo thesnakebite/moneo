@@ -22,6 +22,6 @@ class ForgotPasswordController extends Controller
             $request->only('email')
         );
 
-        return back()->with('success', 'Te hemos enviado un enlace para restablecer tu contraseña.');
+        return Inertia::flash('success', 'Te hemos enviado un enlace para restablecer tu contraseña.')->back();
     }
 }

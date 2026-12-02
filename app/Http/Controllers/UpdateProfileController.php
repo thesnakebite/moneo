@@ -46,14 +46,14 @@ class UpdateProfileController extends Controller
         if ($emailChanged) {
             $user->sendEmailVerificationNotification();
 
-            return redirect()
-                ->route('verification.notice')
-                ->with('success', 'Perfil actualizado. Confirma tu nuevo email para seguir usando la app.');
+            Inertia::flash('success', 'Perfil actualizado. Confirma tu nuevo email para seguir usando la app.');
+
+            return redirect()->route('verification.notice');
         }
 
-        return redirect()
-            ->route('settings.profile')
-            ->with('success', 'Perfil actualizado correctamente.');
+        Inertia::flash('success', 'Perfil actualizado correctamente.');
+
+        return redirect()->route('settings.profile');
     }
 
     public function verifyEmailNotice(): Response
@@ -74,9 +74,9 @@ class UpdateProfileController extends Controller
 
         $user->update(['avatar_path' => $path]);
 
-        return redirect()
-            ->route('settings.profile')
-            ->with('success', 'Foto de perfil actualizada correctamente.');
+        Inertia::flash('success', 'Foto de perfil actualizada correctamente.');
+
+        return redirect()->route('settings.profile');
     }
 
     public function confirmDelete(): Response
@@ -111,7 +111,8 @@ class UpdateProfileController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')
-            ->with('success', 'Tu cuenta hah sido eliminada del sistema de Moneo.');
+        Inertia::flash('success', 'Tu cuenta hah sido eliminada del sistema de Moneo.');
+
+        return redirect()->route('login');
     }
 }

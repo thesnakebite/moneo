@@ -83,9 +83,9 @@ class BudgetController extends Controller
     {
         Auth::user()->budgets()->create($request->validated());
 
-        return redirect()
-            ->route('dashboard')
-            ->with('success', 'Presupuesto creado correctamente.');
+        Inertia::flash('success', 'Presupuesto creado correctamente.');
+
+        return redirect()->route('dashboard');
     }
 
     /**
@@ -129,9 +129,9 @@ class BudgetController extends Controller
     {
         $budget->update($request->validated());
 
-        return redirect()
-            ->route('dashboard')
-            ->with('success', 'Presupuesto actualizado correctamente.');
+        Inertia::flash('success', 'Presupuesto actualizado correctamente.');
+
+        return redirect()->route('dashboard');
     }
 
     /**
@@ -142,9 +142,12 @@ class BudgetController extends Controller
     {
         $budget->delete();
 
-        return redirect()->route('dashboard')
-            ->with('success', 'Presupuesto movido a la papelera.')
-            ->with('undo', route('budgets.restore', $budget));
+        Inertia::flash([
+            'success' => 'Presupuesto movido a la papelera.',
+            'undo' => route('budgets.restore', $budget)
+        ]);
+
+        return redirect()->route('dashboard');
     }
 
     #[Authorize('restore', 'budget')]
@@ -154,7 +157,7 @@ class BudgetController extends Controller
 
         $budget->restore();
 
-        return back()->with('success', 'Presupuesto restaurado.');
+        return Inertia::flash('success', 'Presupuesto restaurado.')->back();
     }
 
     #[Authorize('forceDelete', 'budget')]
@@ -164,7 +167,8 @@ class BudgetController extends Controller
 
         $budget->forceDelete();
 
-        return redirect()->route('dashboard', ['tab' => 'trash'])
-            ->with('success', 'Presupuesto eliminado definitivamente.');
+        Inertia::flash('success', 'Presupuesto eliminado definitivamente.');
+
+        return redirect()->route('dashboard', ['tab' => 'trash']);
     }
 }

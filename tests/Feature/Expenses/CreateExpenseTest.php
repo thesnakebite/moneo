@@ -22,7 +22,7 @@ it('allows the budget owner to create an expense in a general budget', function 
     ]);
 
     $response->assertRedirect(route('budgets.show', $budget));
-    $response->assertSessionHas('success', 'Gasto añadido correctamente');
+    $response->assertInertiaFlash('success', 'Gasto añadido correctamente');
 
     $this->assertDatabaseHas('expenses', [
         'name' => 'Dentista',
@@ -47,7 +47,7 @@ it('allows the budget owner to create an expense in a goal budget without catego
     ]);
 
     $response->assertRedirect(route('budgets.show', $budget));
-    $response->assertSessionHas('success', 'Gasto añadido correctamente');
+    $response->assertInertiaFlash('success', 'Gasto añadido correctamente');
 
     $this->assertDatabaseHas('expenses', [
         'name' => 'Fisioterapia',

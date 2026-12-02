@@ -22,7 +22,7 @@ it('allows the expense owner to delete an expense', function () {
 
     $response = $this->actingAs($user)->delete(route('budgets.expenses.destroy', [$budget, $expense]));
     $response->assertRedirect(route('budgets.show', $budget));
-    $response->assertSessionHas('success', 'Gasto eliminado correctamente');
+    $response->assertInertiaFlash('success', 'Gasto eliminado correctamente');
 
     $this->assertSoftDeleted('expenses', [
         'id' => $expense->id,
@@ -101,7 +101,7 @@ it('adds an undo url when deleting an expense', function () {
 
     $this->actingAs($user)
         ->delete(route('budgets.expenses.destroy', [$budget, $expense]))
-        ->assertSessionHas('undo', route('budgets.expenses.restore', [$budget, $expense]));
+        ->assertInertiaFlash('undo', route('budgets.expenses.restore', [$budget, $expense]));
 
     $this->assertSoftDeleted($expense);
 });

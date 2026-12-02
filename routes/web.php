@@ -39,7 +39,10 @@ Route::post('/logout', [LogoutController::class, 'destroy'])
 // Email verification
 Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
     $request->fulfill();
-    return redirect()->route('dashboard')->with('success', '¡Cuenta verificada con éxito! Ya puedes gestionar tus proyectos.');
+
+    Inertia::flash('success', '¡Cuenta verificada con éxito! Ya puedes gestionar tus proyectos.');
+    
+    return redirect()->route('dashboard');
 })->middleware(['auth', 'signed'])->name('verification.verify');
 
 Route::get('/email/verify', function () {
@@ -51,7 +54,8 @@ Route::post('/email/verification-notification', function (Request $request) {
         return redirect()->route('dashboard');
     }
     $request->user()->sendEmailVerificationNotification();
-    return back()->with('success', 'Se ha reenviado el correo de verificación.');
+
+    return Inertia::flash('success', 'Se ha reenviado el correo de verificación.')->back();
 })->middleware(['auth', 'throttle:6,1'])->name('verification-send');
 
 Route::get('/auth/forgot-password', [ForgotPasswordController::class, 'index'])->name('forgot.password');

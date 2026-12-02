@@ -31,7 +31,7 @@ it('allows the expense owner to update an expense', function () {
     ]);
 
     $response->assertRedirect(route('budgets.show', $budget));
-    $response->assertSessionHas('success', 'Gasto actualizado correctamente');
+    $response->assertInertiaFlash('success', 'Gasto actualizado correctamente');
 
     $this->assertDatabaseHas('expenses', [
         'name' => 'AMIX Black CFM Isolate 2kg.',
